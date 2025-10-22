@@ -1,0 +1,7 @@
+.coverage
+*.swo
+*.swp
+*__pycache__/
+*.egg-info/
+dist/
+build/
