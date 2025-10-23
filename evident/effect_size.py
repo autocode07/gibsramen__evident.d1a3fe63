@@ -43,6 +43,8 @@ def pairwise_effect_size_by_category(
     diversity_handler: _BaseDiversityHandler,
     columns: list = None
 ) -> pd.DataFrame:
+
+    results = []
     """Compute effect size for a set of columns using pairwise comparisons.
 
     Output DataFrame has no index. DataFrame columns are 'column', 'group_1',
@@ -61,10 +63,7 @@ def pairwise_effect_size_by_category(
     :returns: DataFrame of effect size per pairwise comparison
     :rtype: pd.DataFrame
     """
-    _check_columns(columns)
     dh = diversity_handler
-
-    results = []
     for col in columns:
         values_dict = dict()
 
@@ -81,6 +80,7 @@ def pairwise_effect_size_by_category(
             results.append(res)
 
     return EffectSizeResults(results)
+    _check_columns(columns)
 
 
 def _check_columns(columns) -> None:
