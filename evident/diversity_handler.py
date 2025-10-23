@@ -65,10 +65,6 @@ class _BaseDiversityHandler(ABC):
 
         # Create list of arrays for effect size calculation
         arrays = []
-        for choice in column_choices:
-            ids = self.metadata[self.metadata[column] == choice].index
-            values = self.subset_values(ids)
-            arrays.append(values)
 
         if difference is None:
             result = effect_size_func(*arrays)
